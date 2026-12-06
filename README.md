@@ -14,14 +14,20 @@ Software engineer focused on **backend systems, infrastructure, and applied AI**
 
 - **ACM Development, UCSB** - President
 
-## Featured project
+## Projects
+
+### [gh-flaky](https://github.com/jjohnvu/gh-flaky) · Go
+A GitHub CLI extension that finds flaky CI jobs (jobs that fail and then pass on the same commit) and how much CI time they waste.
+
+- On nats-io/nats-server, found 25 flaky jobs wasting 4h24m of CI time in two weeks
+- Incremental SQLite cache and rate-limit-aware syncing: a 19-minute first sync of cli/cli drops to 36 seconds on the next run
+- Install: `gh extension install jjohnvu/gh-flaky`
 
 ### [Streaming Analytics Engine](https://github.com/jjohnvu/streaming-analytics-engine) · Go
 A single-process stream-processing engine with **event-time windowing and watermarks**, so it gives correct aggregates even when events arrive late or out of order.
 
-- Tumbling, sliding, and session windows (late events that bridge two sessions merge them)
-- In-band watermarks and allowed lateness. Late data goes to a side output and is never silently dropped
-- Pluggable `Aggregator` interface: sum / avg / min / max / count
+- Tumbling, sliding, and session windows
+- In-band watermarks and allowed lateness, with late data routed to a side output instead of silently dropped
 - **~25M events/s** throughput with **~125 ns p99** per-event latency on an Apple M2, standard library only
 
 ## Tech
